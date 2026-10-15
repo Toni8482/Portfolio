@@ -6,6 +6,7 @@
   --border: #d8cbb9;
   --code-bg: #f4f3ec;
   --accent: #54b7b7;
+  --hover: #6dcbcb;
   --accent-bg: rgba(170, 59, 255, 0.1);
   --accent-border: rgba(170, 59, 255, 0.5);
   --social-bg: rgba(244, 243, 236, 0.5);
@@ -49,7 +50,9 @@
  
 }
 */
-
+html {
+  scroll-behavior: smooth;
+}
 *{
  margin: 0;
   padding: 0;

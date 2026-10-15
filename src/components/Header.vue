@@ -25,17 +25,18 @@
         <!-- NAV-BAR-PHONE -->
 
         <div class="menu-phone">
-            <button class="nav-phone" @click="desplegarMenuPhone">
+            <button id="btn-nav-phone" class="nav-phone" @click="desplegarMenuPhone">
                 <img src="../assets/sandwich.png" alt="sandwich">
             </button>
 
-            <div class="menu-desplegable" :class="[desplegable ? 'desactivado' : 'activado']">
+            <div id="menu-desplegable" class="menu-desplegable" :class="[desplegable ? 'activado' : 'desactivado']">
                 <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#sobre_mi">Sobre mí</a></li>
-                    <li><a href="#tecnologias">Tecnologías</a></li>
-                    <li><a href="#proyectos">Proyectos</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#inicio" @click="desplegable = false">Inicio</a></li>
+                    <li><a href="#sobre_mi"  @click="desplegable = false">Sobre mí</a></li>
+                    <li><a href="#tecnologias" @click="desplegable = false">Tecnologías</a></li>
+                    <li><a href="#proyectos" @click="desplegable = false">Proyectos</a></li>
+                    <li><a href="#contacto" @click="desplegable = false">Contacto</a></li>
+                    <li><a :href=downloadPath download  @click="desplegable = false">Descargar CV <img :src=icon_path alt="icon"></a></li>
                 </ul>
             </div>
         </div>
@@ -91,6 +92,19 @@ export default {
 
     mounted() {
 
+
+        /* MANEJA CLICK CUANDO EL MENU DE MOVIL ESTÁ DESPLEGADO HACIENDO QUE SE PLIEGUE SI SE CLICKA FUERA DE EL*/
+        
+        const menu = document.querySelector('#menu-desplegable');
+        const btn = document.querySelector('#btn-nav-phone');
+
+        document.addEventListener('click', ev => {
+
+            if (!menu.contains(ev.target) && !btn.contains(ev.target) && this.desplegable) {
+                this.desplegable = false;
+            }
+        })
+
     }
 }
 </script>
@@ -101,8 +115,8 @@ export default {
     width: 100%;
     background-color: transparent;
     align-items: center;
-    justify-content: space-between;
-    padding: 0px 30px 0px 30px;
+    justify-content: space-around;
+    padding: 10px 0px 10px 0px;
     box-sizing: border-box;
     position: relative;
 }
@@ -111,17 +125,18 @@ export default {
 .header ul {
     display: flex;
     list-style: none;
-    gap: 40px;
+    gap: 80px;
 }
 
 .header ul a {
     color: black;
     text-decoration: none;
+    font-weight: bold;
 }
 
 .header ul a:hover {
-    color: rgb(173, 120, 120);
-
+    color: rgb(42, 105, 105);
+    text-decoration: underline;
 }
 
 .menu-phone,
@@ -129,15 +144,42 @@ export default {
     display: none;
 }
 
+
 .menu-desplegable {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    background-color: bisque;
+    background-color: rgba(255, 228, 196, 0.936);
     width: 100%;
     transition: all 1s;
     overflow: hidden;
+}
+
+
+
+.menu-desplegable ul li {
+    border-bottom: solid 1px var(--border);
+    width: 100%;
+    text-align: center;
+   
+
+}
+
+
+.menu-desplegable ul li a {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+     padding: 30px;
+     
+
+}
+
+
+.menu-desplegable ul li:hover {
+    background-color: rgb(255, 228, 196);
 }
 
 .menu-desplegable ul {
@@ -146,6 +188,8 @@ export default {
     justify-content: center;
     align-items: center;
 
+    gap: 0;
+
 }
 
 .btn-cv {
@@ -153,10 +197,11 @@ export default {
     font-weight: 600;
 }
 
-@media (max-width: 1024px) {}
-
-
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
+    .header {
+        justify-content: space-between;
+        padding: 10px 30px 10px 30px;
+    }
 
     .nav-bar {
         display: none;
@@ -178,7 +223,15 @@ export default {
         border: solid 1px;
         border-radius: 5px;
         border-color: var(--border);
+        padding: 5px;
+        cursor: pointer;
     }
+
+
+    .nav-phone:hover {
+        background-color: var(--hover);
+    }
+
 
     .menu-desplegable {
         display: block;
@@ -195,6 +248,8 @@ export default {
         max-height: 100vh;
 
     }
-
 }
+
+
+@media (max-width: 768px) {}
 </style>

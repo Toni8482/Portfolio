@@ -34,10 +34,15 @@ button {
   color: black;
   border-radius: 15px;
   padding: 0 12px 0 12px;
-  border-color: black;
+ 
+  border: solid 1px var(--border);
   cursor: pointer;
   align-items: center;
   justify-content: center;
+}
+
+button:hover{
+  background-color: var(--hover);
 }
 
 .icon {
