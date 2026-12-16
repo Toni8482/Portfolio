@@ -68,5 +68,13 @@ export default {
 }
 
 
-@media (max-width: 768px) {}
+@media (max-width: 768px) {
+
+     .section-contact {
+      
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+}
 </style>

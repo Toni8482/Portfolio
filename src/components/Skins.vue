@@ -157,15 +157,16 @@ export default {
 }
 
 .card-logos {
-  display: flex;
-  gap: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 40px;
   justify-content: center;
   align-items: center;
 }
 
 
 .card-logos div {
-
+width: 80px;
   display: flex;
   flex-direction: column;
   text-align: center;
@@ -185,10 +186,15 @@ export default {
 
 @media (max-width: 768px) {
 
+.card-logos {
+ 
+  grid-template-columns: 1fr 1fr;
+ 
+}
 .skins-title {
  
   
-  right: 50%;
+  right: 40%;
  
 }
 }

@@ -1,33 +1,19 @@
 <template>
-  <form class="form" action="" method="">
+  <form class="form" v-on:submit.prevent="dataForm">
 
     <fieldset>
       <legend>Nombre <span>*</span></legend>
-      <input
-        id="name"
-        name="name"
-        type="text"
-        placeholder="Nombre"
-      >
+      <input id="name" name="name" type="text" placeholder="Nombre" v-model="name" maxlength="30">
     </fieldset>
 
     <fieldset>
       <legend>Email <span>*</span></legend>
-      <input
-        id="email"
-        name="email"
-        type="email"
-        placeholder="yourmail@gmail.com"
-      >
+      <input id="email" name="email" type="email" placeholder="yourmail@gmail.com" v-model="email">
     </fieldset>
 
     <fieldset>
       <legend>Mensaje <span>*</span></legend>
-      <textarea
-        id="message"
-        name="message"
-        placeholder="Tu mensaje"
-      ></textarea>
+      <textarea id="message" name="message" placeholder="Tu mensaje" v-model="message" maxlength="800"></textarea>
     </fieldset>
 
     <input class="submit" type="submit" value="Enviar">
@@ -41,19 +27,74 @@ export default {
 
   data() {
     return {
+      name: '',
+      email: '',
+      message: '',
     }
   },
 
   methods: {
-  },
+    async dataForm() {
 
+
+      if (this.name.trim() === '') {
+        alert('Campo nombre vacio');
+        return;
+      }
+      if (this.email.trim() === '') {
+        alert('Campo email vacio');
+        return;
+      }
+      if (this.message.trim() === '') {
+        alert('Campo mensaje vacio');
+        return;
+      }
+
+      const data = {
+        'name': this.name.trim(),
+        'email': this.email.trim(),
+        'message': this.message.trim(),
+      };
+
+
+      try {
+
+        const respuesta = await fetch('http://127.0.0.1:8787/email', {
+
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+
+        });
+
+        const res = await respuesta.text();
+        if (!respuesta.ok) {
+          alert(`${res} (Error: ${respuesta.status})`);
+          return
+        } else {
+          alert(res);
+          this.name = "";
+          this.email = "";
+          this.message = "";
+        }
+      }
+      catch (error) {
+        alert('No se pudo conectar con el servidor.');
+        console.error(error);
+      }
+
+    },
+
+  
+  },
   mounted() {
+    }
   }
-}
 </script>
 
 <style scoped>
-
 .form {
   background-color: var(--surface);
 
@@ -141,5 +182,4 @@ textarea {
 .submit:hover {
   opacity: 0.9;
 }
-
 </style>

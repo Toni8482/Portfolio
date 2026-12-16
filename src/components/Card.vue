@@ -2,11 +2,9 @@
   <div class="card">
     <div class="card-text">
 
-      <h3>Scraper perfumes</h3>
+      <h3>{{title}}</h3>
       <p>
-        Es una app que scrapea varias tiendas de perfume y recgoge sus datos para comprar los perfumes en distintas
-        tiendas
-      </p>
+       {{text}} </p>
       <div class="card-buttons">
         <Button class="btn-card" button-text="Sitio web"></Button>
         <Button class="btn-card" button-text="Github"></Button>
@@ -36,6 +34,11 @@ import Button from "./Button.vue";
 
 export default {
   name: 'Card',
+   props: {
+    title: String,
+    text: String
+    
+  },
   components: {
     Tag,
     Button
@@ -57,6 +60,9 @@ export default {
 </script>
 
 <style scoped>
+h3{
+  margin-bottom: 10px;
+}
 .card {
   background-color: var(--surface);
   border-radius: 15px;
@@ -71,18 +77,20 @@ export default {
 .card-text {
 
   padding: 50px;
-  flex-basis: 40%;
+  width: 40%;
 }
 
 .card-img {
   display: flex;
   flex-direction: column;
- flex-basis: 55%;
+ width: 55%;
   gap: 30px;
 }
 
 .imgs-projects {
-  display: flex;
+   display: flex;
+ 
+ 
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -91,6 +99,8 @@ export default {
 
 .tags-projects {
   display: flex;
+   flex-wrap: wrap;
+ 
   align-items: center;
   justify-content: center;
   gap: 30px;
@@ -111,7 +121,8 @@ export default {
 
 .card-buttons {
   display: flex;
-  gap: 10px;
+  gap: 50px;
+  margin-top: 50px;
 }
 
 .btn-card {
@@ -125,6 +136,7 @@ export default {
 
  
   flex-basis: 95%;
+   padding: 20px;
 }
 }
 </style>

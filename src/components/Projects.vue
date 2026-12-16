@@ -6,9 +6,14 @@
         <h3>Proyectos</h3>
       </div>
       <div class="cards">
-      <Card></Card>
-      <Card></Card>
-      <Card></Card>
+        <Card title="Scraper" text="Aplicación que recopila listado de perfumes de diferentes webs mediante un escrapeo y las muestra en un solo listado
+       con diferentes filtros como por tienda, genero, precio. Esos mismo perfumes se comparan en precio según tienda visualizando
+        los precios de cada tienda en una tabla. Al registrarte en la aplición se puedes guardar en una lista de favoritos los
+         perfumes que te gusten para mas adelante poder verlos."></Card>
+        <Card title="Fichaje"
+          text="Sistema de fichaje de entrada y salida de puesto laboral mediante escaneo qr, registrando entradas y salidas de los usuarios."></Card>
+        <Card title="Turia jardin"
+          text="Web tipo escaparate de negocio de poda y jardineria con SEO y blog."></Card>
       </div>
     </div>
   </div>
@@ -51,7 +56,7 @@ export default {
   border-color: var(--boder);
   border-radius: 15px;
   padding: 10px;
- top: -30px;
+  top: -30px;
   right: 250px;
   position: absolute;
   height: fit-content;
@@ -67,10 +72,11 @@ export default {
   background-color: var(--accent);
   border: solid;
   border-radius: 30px;
- 
+
   position: relative;
 }
-.cards{
+
+.cards {
   display: flex;
   flex-direction: column;
   padding: 80px;
@@ -79,15 +85,16 @@ export default {
 
 
 @media (max-width: 1024px) {
- 
-   .section-projects {
-  padding: 15px;
-}
-.cards{
- 
-  padding: 15px;
- 
-}
+
+  .section-projects {
+    padding: 15px;
+  }
+
+  .cards {
+
+    padding: 15px;
+
+  }
 
 
 
@@ -95,22 +102,23 @@ export default {
 
 
 @media (max-width: 768px) {
- .section-projects {
-  padding: 10px;
-}
-.cards{
- 
-  padding: 10px;
- 
-}
+  .section-projects {
+    padding: 10px;
+  }
+
+  .cards {
+
+    padding: 10px;
+
+  }
 
 
-.projects-title {
- 
- top: -30px;
-  right: 150px;
+  .projects-title {
 
-}
+    top: -30px;
+    right: 150px;
+
+  }
 
 }
 </style>

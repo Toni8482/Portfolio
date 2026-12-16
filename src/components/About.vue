@@ -111,6 +111,11 @@ export default {
     padding: 40px 0 30px 0;
 }
 
+.about-text p {
+    margin-bottom: 20px;
+    line-height: 25px;
+}
+
 .about-tags {
     display: flex;
     gap: 30px;
@@ -118,32 +123,34 @@ export default {
 }
 
 
-@media (max-width: 1024px) {
- 
-}
+@media (max-width: 1024px) {}
 
 
 @media (max-width: 768px) {
-  
-.about-title-img {
-   flex-direction: column-reverse;
-   gap: 30px;
- top: -25px;
-   width: auto;
-}
-.about-text {
+    .about-div {
+       width: 95%;
+       
+    }
 
-    padding: 180px 0 30px 0;
-}
+    .about-title-img {
+        flex-direction: column-reverse;
+        gap: 30px;
+        top: -25px;
+        width: auto;
+    }
+
+    .about-text {
+
+        padding: 180px 0 30px 0;
+    }
 
 
-.about-tags {
-   display: grid;
-   grid-template-columns: 1fr 1fr;
-}
+    .about-tags {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        text-align: center;
+    }
 
-.about-tags {
-  text-align: center;
-}
+
 }
 </style>
