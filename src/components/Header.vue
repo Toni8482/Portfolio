@@ -116,7 +116,7 @@ export default {
     background-color: transparent;
     align-items: center;
     justify-content: space-around;
-    padding: 10px 0px 10px 0px;
+    padding: 15px 0px 10px 0px;
     box-sizing: border-box;
     position: relative;
 }
@@ -125,7 +125,7 @@ export default {
 .header ul {
     display: flex;
     list-style: none;
-    gap: 80px;
+    gap: 70px;
 }
 
 .header ul a {

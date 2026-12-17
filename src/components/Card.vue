@@ -2,25 +2,24 @@
   <div class="card">
     <div class="card-text">
 
-      <h3>{{title}}</h3>
+      <h3>{{ title }}</h3>
       <p>
-       {{text}} </p>
+        {{ text }} </p>
       <div class="card-buttons">
-        <Button class="btn-card" button-text="Sitio web"></Button>
-        <Button class="btn-card" button-text="Github"></Button>
+        <Button class="btn-card" button-text="Sitio web" @init-button="openWebsite"></Button>
+        <Button class="btn-card" button-text="Github" @init-button="openGithub"></Button>
       </div>
     </div>
     <div class="card-img">
       <div class="imgs-projects">
-        <img id="img-phone" src="../assets/phone.png" alt="phone">
-        <img id="img-laptop" src="../assets/laptop.png" alt="laptop">
+        <img id="img-phone" :src="pathImgPhone" alt="phone">
+        <img id="img-laptop" :src="pathImgLaptop" alt="laptop">
       </div>
       <div class="tags-projects">
 
-        <Tag text-tag="Javascript"></Tag>
-        <Tag text-tag="PHP"></Tag>
-        <Tag text-tag="MySql"></Tag>
+        <Tag v-for="tag in tags" :key="tag" :text-tag="tag" />
       </div>
+
 
     </div>
 
@@ -34,10 +33,15 @@ import Button from "./Button.vue";
 
 export default {
   name: 'Card',
-   props: {
+  props: {
     title: String,
-    text: String
-    
+    text: String,
+    pathImgPhone: String,
+    pathImgLaptop: String,
+    linkGithub: String,
+    linkWeb: String,
+    tags: Array
+
   },
   components: {
     Tag,
@@ -50,7 +54,13 @@ export default {
   },
 
   methods: {
+  openWebsite() {
+    window.open(this.linkWeb, '_blank');
+  },
 
+  openGithub() {
+    window.open(this.linkGithub, '_blank');
+  }
   },
 
   mounted() {
@@ -60,9 +70,10 @@ export default {
 </script>
 
 <style scoped>
-h3{
+h3 {
   margin-bottom: 10px;
 }
+
 .card {
   background-color: var(--surface);
   border-radius: 15px;
@@ -83,14 +94,14 @@ h3{
 .card-img {
   display: flex;
   flex-direction: column;
- width: 55%;
+  width: 55%;
   gap: 30px;
 }
 
 .imgs-projects {
-   display: flex;
- 
- 
+  display: flex;
+
+
   justify-content: center;
   align-items: center;
   gap: 10px;
@@ -99,8 +110,8 @@ h3{
 
 .tags-projects {
   display: flex;
-   flex-wrap: wrap;
- 
+  flex-wrap: wrap;
+
   align-items: center;
   justify-content: center;
   gap: 30px;
@@ -132,11 +143,13 @@ h3{
 }
 
 @media (max-width: 1382px) {
-   .card-text, .card-img {
 
- 
-  flex-basis: 95%;
-   padding: 20px;
-}
+  .card-text,
+  .card-img {
+
+
+    flex-basis: 95%;
+    padding: 20px;
+  }
 }
 </style>
